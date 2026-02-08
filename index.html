@@ -223,6 +223,10 @@
 
       const renderResult = (payload) => {
         resultEl.innerHTML = "";
+        if (payload === null) {
+          resultEl.innerHTML = "<span>جار البحث عن البيانات...</span>";
+          return;
+        }
         if (!payload || !payload.found) {
           resultEl.innerHTML = "<span>لم يتم العثور على بيانات لهذا الرقم.</span>";
           return;
